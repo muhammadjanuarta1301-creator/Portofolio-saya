@@ -240,15 +240,16 @@
   </div>
 
   <script>
-    const scriptSteps = [
+     const scriptSteps = [
       { text: "// Biarkan Berlalu", tokens: [{ text: "// Biarkan Berlalu", cls: "cm" }], delay: 45, pauseAfter: 350 },
       { text: "import { ikhlas } from './waktu';", tokens: [{ text: "import", cls: "kw" }, { text: " { ", cls: "" }, { text: "ikhlas", cls: "fn" }, { text: " } ", cls: "" }, { text: "from", cls: "kw" }, { text: " './waktu';", cls: "str" }], delay: 42, pauseAfter: 400 },
-      { text: "const letih = 'Letih aku bila menatap segala kisah dalam dirimu';", tokens: [{ text: "const", cls: "kw" }, { text: " letih ", cls: "" }, { text: "=", cls: "op" }, { text: " ", cls: "" }, { text: "'Letih aku bila menatap segala kisah dalam dirimu'", cls: "str" }, { text: ";", cls: "" }], suggestions: ["letih", "luka", "lepas"], hint: "(const) letih 💙", delay: 46, pauseAfter: 500 },
+      { text: "const letih = 'Letih aku bila menatap segala kisah dalam dirimu';", tokens: [{ text: "const", cls: "kw" }, { text: " letih ", cls: "" }, { text: "=", cls: "op" }, { text: " ", cls: "" }, { text: "'Letih aku bila menatap segala kisah dalam dirimu'", cls: "str" }, { text: ";", cls: "" }], suggestions: ["letih", "penantian", "lepas"], hint: "(const) letih 💙", delay: 46, pauseAfter: 500 },
+      { text: "// pengorbanan dan penantian yang terasa sia-sia mulai dilepas", tokens: [{ text: "// pengorbanan dan penantian yang terasa sia-sia mulai dilepas", cls: "cm" }], delay: 45, pauseAfter: 400 },
       { text: "let luka = 'Kau goreskan luka hati';", tokens: [{ text: "let", cls: "kw" }, { text: " luka ", cls: "" }, { text: "=", cls: "op" }, { text: " ", cls: "" }, { text: "'Kau goreskan luka hati'", cls: "err" }, { text: ";", cls: "" }], suggestions: ["luka", "kenang", "ingat"], hint: "⚠ luka: membekas", delay: 48, pauseAfter: 500 },
-      { text: "function lepasKenangan() {", tokens: [{ text: "function", cls: "kw" }, { text: " ", cls: "" }, { text: "lepasKenangan", cls: "fn" }, { text: "() {", cls: "" }], delay: 46, pauseAfter: 400 },
+      { text: "function lepasKenangan() {", tokens: [{ text: "function", cls: "kw" }, { text: " ", cls: "" }, { text: "lepasKenangan", cls: "fn" }, { text: "() {", cls: "" }], delay: 46, pauseAfter: 350 },
       { text: "  return 'Takkan aku kenang lagi';", tokens: [{ text: "  ", cls: "" }, { text: "return", cls: "kw" }, { text: " ", cls: "" }, { text: "'Takkan aku kenang lagi'", cls: "str" }, { text: ";", cls: "" }], suggestions: ["return", "relakan", "pergi"], delay: 48, pauseAfter: 500 },
-      { text: "}", tokens: [{ text: "}", cls: "" }], delay: 50, pauseAfter: 400 },
-      { text: "relakan('Biarkan berlalu');", tokens: [{ text: "relakan", cls: "fn" }, { text: "(", cls: "" }, { text: "'Biarkan berlalu'", cls: "str" }, { text: ");", cls: "" }], suggestions: ["relakan", "selesai", "ikhlaskan"], hint: "▶ biarkan berlalu", delay: 48, pauseAfter: 550 }
+      { text: "}", tokens: [{ text: "}", cls: "" }], delay: 50, pauseAfter: 350 },
+      { text: "relakan('Pergilah cintaku... Biarkan berlalu...');", tokens: [{ text: "relakan", cls: "fn" }, { text: "(", cls: "" }, { text: "'Pergilah cintaku... Biarkan berlalu...'", cls: "str" }, { text: ");", cls: "" }], suggestions: ["relakan", "selesai", "ikhlaskan"], hint: "▶ biarkan berlalu", delay: 48, pauseAfter: 550 }
     ];
 
     const codeScroll = document.getElementById("codeScroll");
