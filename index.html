@@ -13,67 +13,36 @@
 
     body {
       min-height: 100vh;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
-      background: radial-gradient(circle at 20% 20%, #e0f2fe 0%, #f8fafc 45%, #ede9fe 100%);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(35, 75, 96, 0.28), transparent 48%),
+        linear-gradient(145deg, #090d13 0%, #05070b 58%, #0c0b12 100%);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      perspective: 1200px;
+      perspective: 1500px;
       position: relative;
-    }
-
-    #particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .particle {
-      position: absolute;
-      bottom: -30px;
-      font-size: 16px;
-      opacity: 0.75;
-      animation: floatUp linear forwards;
-      user-select: none;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(0.9);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.8;
-      }
-      85% {
-        opacity: 0.75;
-      }
-      100% {
-        transform: translateY(-110vh) rotate(24deg) scale(1.1);
-        opacity: 0;
-      }
+      padding: 24px 0 88px;
     }
 
     .scene {
       position: relative;
       z-index: 2;
-      width: min(92vw, 880px);
+      width: min(94vw, 780px);
       transform-style: preserve-3d;
-      transform: rotateX(4deg) rotateY(-5deg);
-      transition: transform 0.25s ease-out;
+      transform: rotateX(1deg) rotateY(-1deg);
     }
 
     .editor-window {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
-      border-radius: 14px;
+      background: #0a0e14;
+      border: 1px solid #202a36;
+      border-radius: 9px;
       box-shadow:
-        0 28px 70px rgba(15, 23, 42, 0.16),
-        0 2px 8px rgba(15, 23, 42, 0.08),
-        inset 0 0 0 1px rgba(148, 163, 184, 0.25);
+        0 32px 90px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(44, 178, 221, 0.08),
+        inset 0 0 0 1px rgba(138, 164, 186, 0.05);
       overflow: hidden;
     }
 
@@ -82,10 +51,10 @@
       align-items: center;
       gap: 10px;
       padding: 12px 16px;
-      background: #f1f5f9;
-      border-bottom: 1px solid #e2e8f0;
+      background: #111720;
+      border-bottom: 1px solid #202a36;
       font-size: 12px;
-      color: #475569;
+      color: #9aa8b8;
     }
 
     .dots {
@@ -105,64 +74,100 @@
 
     .tabs {
       display: flex;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
+      background: #0d1219;
+      border-bottom: 1px solid #202a36;
       padding: 0 12px;
       gap: 6px;
       font-size: 12px;
+      overflow-x: auto;
     }
 
     .tab {
       padding: 8px 14px;
-      color: #64748b;
+      color: #718094;
       border-bottom: 2px solid transparent;
+      white-space: nowrap;
     }
 
     .tab.active {
-      color: #0f172a;
+      color: #d7e1ed;
       font-weight: 600;
-      border-bottom-color: #3b82f6;
-      background: #ffffff;
+      border-bottom-color: #48d8f2;
+      background: #111821;
     }
 
     .breadcrumb {
       padding: 7px 18px;
       font-size: 11px;
-      color: #94a3b8;
-      border-bottom: 1px solid #f1f5f9;
-      background: #ffffff;
+      color: #728196;
+      border-bottom: 1px solid #1b2530;
+      background: #0a0f15;
     }
 
     .code-scroll {
-      height: min(64vh, 460px);
-      overflow-y: auto;
-      overflow-x: auto;
+      height: min(72vh, 680px);
+      overflow: auto;
       padding: 18px 0 28px;
       position: relative;
+      background:
+        radial-gradient(ellipse at 52% 42%, rgba(22, 38, 53, 0.18), transparent 68%),
+        #080b10;
       scroll-behavior: smooth;
-      background: #ffffff;
+      scrollbar-color: #293746 #0a0e14;
+      scrollbar-width: thin;
+    }
+
+    .code-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .code-scroll::-webkit-scrollbar-track {
+      background: #0a0e14;
+    }
+
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #293746;
+      border-radius: 8px;
     }
 
     .code-line {
       display: flex;
       align-items: flex-start;
-      padding: 3px 20px;
-      min-height: 26px;
-      line-height: 1.55;
-      font-size: 14px;
+      padding: 4px 22px;
+      min-height: 30px;
+      line-height: 1.65;
+      font-size: clamp(13px, 2vw, 16px);
       white-space: pre-wrap;
       word-break: break-word;
       position: relative;
     }
 
     .code-line.active-line {
-      background: rgba(59, 130, 246, 0.06);
+      background: rgba(53, 128, 163, 0.13);
+    }
+
+    .code-line.active-line::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 2px;
+      background: #4bdcf4;
+      box-shadow: 0 0 12px rgba(75, 220, 244, 0.62);
+    }
+
+    @keyframes beatPulse {
+      from { background-color: rgba(75, 220, 244, 0.22); }
+      to { background-color: rgba(53, 128, 163, 0.13); }
+    }
+
+    .code-line.beat-hit {
+      animation: beatPulse 0.18s ease-out;
     }
 
     .line-num {
-      width: 34px;
+      width: 36px;
       flex-shrink: 0;
-      color: #94a3b8;
+      color: #4e5b6b;
       text-align: right;
       margin-right: 18px;
       font-size: 12px;
@@ -171,18 +176,19 @@
 
     .line-content {
       flex: 1;
-      color: #1e293b;
+      color: #d6deeb;
       position: relative;
+      text-shadow: 0 0 10px rgba(95, 188, 219, 0.08);
     }
 
-    .kw { color: #7c3aed; font-weight: 600; }
-    .fn { color: #2563eb; }
-    .str { color: #059669; }
-    .op { color: #db2777; }
-    .cm { color: #64748b; font-style: italic; }
+    .kw { color: #ff9e64; font-weight: 600; }
+    .fn { color: #63d8f5; }
+    .str { color: #c3e88d; }
+    .op { color: #c792ea; }
+    .cm { color: #68798d; font-style: italic; }
     .err {
-      color: #dc2626;
-      text-decoration: wavy underline #ef4444;
+      color: #ff6b81;
+      text-decoration: wavy underline #ff526e;
       text-underline-offset: 3px;
     }
 
@@ -190,47 +196,15 @@
       display: inline-block;
       width: 2px;
       height: 1.15em;
-      background: #2563eb;
+      background: #61e6ff;
       vertical-align: text-bottom;
       animation: blink 0.85s infinite;
+      box-shadow: 0 0 10px rgba(97, 230, 255, 0.8);
     }
 
     @keyframes blink {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
-    }
-
-    .autocomplete-box {
-      position: fixed;
-      display: none;
-      z-index: 20;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
-      padding: 6px;
-      min-width: 170px;
-      font-size: 12px;
-    }
-
-    .autocomplete-item {
-      padding: 4px 8px;
-      border-radius: 5px;
-      color: #1e293b;
-    }
-
-    .autocomplete-item.selected {
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-weight: 600;
-    }
-
-    .autocomplete-hint {
-      margin-top: 4px;
-      padding: 4px 8px 2px;
-      border-top: 1px solid #f1f5f9;
-      font-size: 11px;
-      color: #475569;
     }
 
     .controls {
@@ -243,28 +217,45 @@
     }
 
     .btn {
-      border: none;
-      border-radius: 999px;
+      border: 1px solid #284353;
+      border-radius: 7px;
       padding: 9px 16px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      color: #ffffff;
-      background: #1e293b;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+      color: #d9f8ff;
+      background: #101923;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .btn:hover {
-      background: #0f172a;
+      background: #172a37;
+      border-color: #4bdcf4;
       transform: translateY(-1px);
+    }
+
+    .playback-message {
+      position: fixed;
+      right: 20px;
+      bottom: 68px;
+      z-index: 30;
+      max-width: min(420px, calc(100vw - 40px));
+      padding: 10px 14px;
+      border: 1px solid #713743;
+      border-radius: 7px;
+      color: #ffadb7;
+      background: #241117;
+      font-size: 12px;
+    }
+
+    .playback-message:empty {
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div id="particles"></div>
-
   <div class="scene" id="scene">
     <div class="editor-window">
       <div class="title-bar">
@@ -273,108 +264,228 @@
           <span class="dot yellow"></span>
           <span class="dot green"></span>
         </div>
-        <span>lyric-editor — Visual Studio Code</span>
+        <span>Januarta — Visual Studio Code</span>
       </div>
 
       <div class="tabs">
         <div class="tab active">JS Biarkan_Berlalu.js</div>
-        <div class="tab"># pastel.css</div>
-        <div class="tab">TS hati.ts</div>
+        <div class="tab"># theme.css</div>
+        <div class="tab">TS audio.ts</div>
       </div>
 
-      <div class="breadcrumb">pastel &gt; src &gt; Biarkan_Berlalu.js</div>
+      <div class="breadcrumb">Januarta &gt; audio &gt; Biarkan_Berlalu.js</div>
 
       <div class="code-scroll" id="codeScroll"></div>
     </div>
   </div>
 
-  <div class="autocomplete-box" id="autocomplete"></div>
-
   <div class="controls">
-    <button class="btn" id="toggleBtn">Play / Pause</button>
+    <button class="btn" id="toggleBtn">Putar Lagu</button>
     <button class="btn" id="restartBtn">Ulangi</button>
   </div>
+  <div class="playback-message" id="playbackMessage" role="status" aria-live="polite"></div>
+  <audio id="songAudio" preload="metadata"></audio>
 
   <script>
+    function codeStep(text, lyricText = "") {
+      const tokens = [];
+      const pattern = /\/\/.*|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:const|let|return|function|if)\b|[A-Za-z_$][\w$]*(?=\s*\()|&&|\|\||[=+]/g;
+      let cursor = 0;
+
+      for (const match of text.matchAll(pattern)) {
+        const token = match[0];
+        const start = match.index;
+        if (start > cursor) tokens.push({ text: text.slice(cursor, start), cls: "" });
+        const cls = token.startsWith("//") ? "cm"
+          : token.startsWith("'") || token.startsWith('"') ? "str"
+          : /^(const|let|return|function|if)$/.test(token) ? "kw"
+          : /^[=+&|]+$/.test(token) ? "op"
+          : "fn";
+        tokens.push({ text: token, cls });
+        cursor = start + token.length;
+      }
+
+      if (cursor < text.length) tokens.push({ text: text.slice(cursor), cls: "" });
+      return {
+        text,
+        tokens,
+        lyricText,
+        lyricWeight: (lyricText.toLowerCase().match(/[aeiou]+/g) || []).length
+      };
+    }
+
     const scriptSteps = [
-      { text: "// Biarkan Berlalu", tokens: [{ text: "// Biarkan Berlalu", cls: "cm" }], delay: 45, pauseAfter: 350 },
-      { text: "import { ikhlas } from './waktu';", tokens: [{ text: "import", cls: "kw" }, { text: " { ", cls: "" }, { text: "ikhlas", cls: "fn" }, { text: " } ", cls: "" }, { text: "from", cls: "kw" }, { text: " './waktu';", cls: "str" }], delay: 42, pauseAfter: 400 },
-      { text: "const letih = 'Letih aku bila menatap segala kisah dalam dirimu';", tokens: [{ text: "const", cls: "kw" }, { text: " letih ", cls: "" }, { text: "=", cls: "op" }, { text: " ", cls: "" }, { text: "'Letih aku bila menatap segala kisah dalam dirimu'", cls: "str" }, { text: ";", cls: "" }], suggestions: ["letih", "penantian", "lepas"], hint: "(const) letih 💙", delay: 46, pauseAfter: 500 },
-      { text: "// pengorbanan dan penantian yang terasa sia-sia mulai dilepas", tokens: [{ text: "// pengorbanan dan penantian yang terasa sia-sia mulai dilepas", cls: "cm" }], delay: 45, pauseAfter: 400 },
-      { text: "let luka = 'Kau goreskan luka hati';", tokens: [{ text: "let", cls: "kw" }, { text: " luka ", cls: "" }, { text: "=", cls: "op" }, { text: " ", cls: "" }, { text: "'Kau goreskan luka hati'", cls: "err" }, { text: ";", cls: "" }], suggestions: ["luka", "kenang", "ingat"], hint: "⚠ luka: membekas", delay: 48, pauseAfter: 500 },
-      { text: "function lepasKenangan() {", tokens: [{ text: "function", cls: "kw" }, { text: " ", cls: "" }, { text: "lepasKenangan", cls: "fn" }, { text: "() {", cls: "" }], delay: 46, pauseAfter: 350 },
-      { text: "  return 'Takkan aku kenang lagi';", tokens: [{ text: "  ", cls: "" }, { text: "return", cls: "kw" }, { text: " ", cls: "" }, { text: "'Takkan aku kenang lagi'", cls: "str" }, { text: ";", cls: "" }], suggestions: ["return", "relakan", "pergi"], delay: 48, pauseAfter: 500 },
-      { text: "}", tokens: [{ text: "}", cls: "" }], delay: 50, pauseAfter: 350 },
-      { text: "// merelakan rasa sakit dan melangkah lebih tenang", tokens: [{ text: "// merelakan rasa sakit dan melangkah lebih tenang", cls: "cm" }], delay: 45, pauseAfter: 400 },
-      { text: "relakan('Biarkan berlalu...');", tokens: [{ text: "relakan", cls: "fn" }, { text: "(", cls: "" }, { text: "'Biarkan berlalu...'", cls: "str" }, { text: ");", cls: "" }], suggestions: ["relakan", "selesai", "ikhlaskan"], hint: "▶ biarkan berlalu", delay: 48, pauseAfter: 550 }
+      codeStep('nyanyi("Letih aku bila menatap segala kisah dalam dirimu");', "Letih aku bila menatap segala kisah dalam dirimu"),
+      codeStep('nyanyi("Pengorbanan dan penantian hanya terbuang dan sia sia");', "Pengorbanan dan penantian hanya terbuang dan sia sia"),
+      codeStep('nyanyi("Kau hempaskan tubuh ini");', "Kau hempaskan tubuh ini"),
+      codeStep('nyanyi("Kau goreskan luka hati");', "Kau goreskan luka hati"),
+      codeStep(""),
+      codeStep('nyanyi("Takkan aku kenang lagi");', "Takkan aku kenang lagi"),
+      codeStep('nyanyi("Tulus cinta yang kau beri");', "Tulus cinta yang kau beri"),
+      codeStep('nyanyi("Pergilah cintaku");', "Pergilah cintaku"),
+      codeStep('nyanyi("Lupakan dirinya");', "Lupakan dirinya"),
+      codeStep(""),
+      codeStep('nyanyi("Takkan aku ingat lagi");', "Takkan aku ingat lagi"),
+      codeStep('nyanyi("Sakit hati yang kau beri");', "Sakit hati yang kau beri"),
+      codeStep('nyanyi("Pergilah cintaku");', "Pergilah cintaku"),
+      codeStep('nyanyi("Biarkan berlalu");', "Biarkan berlalu"),
+      codeStep(""),
+      codeStep('nyanyi("Kau hempaskan tubuh ini");', "Kau hempaskan tubuh ini"),
+      codeStep('nyanyi("Kau goreskan luka hati");', "Kau goreskan luka hati"),
+      codeStep(""),
+      codeStep('nyanyi("Takkan aku kenang lagi");', "Takkan aku kenang lagi"),
+      codeStep('nyanyi("Tulus cinta yang kau beri");', "Tulus cinta yang kau beri"),
+      codeStep('nyanyi("Pergilah kau cintaku");', "Pergilah kau cintaku"),
+      codeStep('nyanyi("Lupakan dirinya");', "Lupakan dirinya"),
+      codeStep(""),
+      codeStep('nyanyi("Takkan aku ingat lagi");', "Takkan aku ingat lagi"),
+      codeStep('nyanyi("Sakit hati yang kau beri");', "Sakit hati yang kau beri"),
+      codeStep('nyanyi("Pergilah cintaku");', "Pergilah cintaku"),
+      codeStep('nyanyi("Biarkan berlalu");', "Biarkan berlalu"),
+      codeStep('nyanyi("Pergilah cintaku");', "Pergilah cintaku"),
+      codeStep('nyanyi("Biarkan berlalu...");', "Biarkan berlalu")
     ];
 
     const codeScroll = document.getElementById("codeScroll");
-    const autocompleteEl = document.getElementById("autocomplete");
-    const particlesEl = document.getElementById("particles");
     const toggleBtn = document.getElementById("toggleBtn");
     const restartBtn = document.getElementById("restartBtn");
-    const sceneEl = document.getElementById("scene");
+    const playbackMessage = document.getElementById("playbackMessage");
+    const songAudio = document.getElementById("songAudio");
+    // Estimated from the supplied recording's onset pattern.
+    const beatDuration = 60 / 97;
+    const beatOffset = 0.12;
+    const beatSubdivision = beatDuration / 4;
+    // Estimated vocal windows for this recording; line timing remains approximate.
+    const vocalWindows = [
+      { start: 0, end: 22.8, lines: 4 },
+      { start: 22.8, end: 50.8, lines: 4 },
+      { start: 52.8, end: 105.5, lines: 10 },
+      { start: 118.8, end: 147.9, lines: 6 }
+    ];
+    const lyricSchedule = (() => {
+      const lyricSteps = scriptSteps
+        .map((step, index) => ({ step, index }))
+        .filter(({ step }) => step.lyricText);
+      const schedule = new Map();
+      const lineGap = beatSubdivision;
+      let lyricIndex = 0;
 
-    const symbols = ["💙", "💜", "✦", "♪", "♡", "✨"];
-    let isPaused = false;
+      for (const window of vocalWindows) {
+        const section = lyricSteps.slice(lyricIndex, lyricIndex + window.lines);
+        if (section.length !== window.lines) {
+          throw new Error("Jumlah baris lirik tidak cocok dengan rentang vokal.");
+        }
+
+        const totalWeight = section.reduce((total, { step }) => total + step.lyricWeight, 0);
+        const availableDuration = window.end - window.start - lineGap * (section.length - 1);
+        let lineStart = window.start;
+
+        for (const { step, index } of section) {
+          const lineDuration = availableDuration * step.lyricWeight / totalWeight;
+          schedule.set(index, { start: lineStart, end: lineStart + lineDuration });
+          lineStart += lineDuration + lineGap;
+        }
+
+        lyricIndex += section.length;
+      }
+
+      if (lyricIndex !== lyricSteps.length) {
+        throw new Error("Belum semua baris lirik memiliki rentang waktu.");
+      }
+      return schedule;
+    })();
+    const audioSourceReady = new Promise((resolve, reject) => {
+      if (window.location.protocol !== "file:") {
+        songAudio.src = "biarkan-berlalu.mp3";
+        resolve();
+        return;
+      }
+
+      const sourceScript = document.createElement("script");
+      sourceScript.src = "biarkan-berlalu-audio.js";
+      sourceScript.onload = () => {
+        if (typeof window.biarkanBerlaluAudio !== "string") {
+          reject(new Error("Data audio lokal tidak ditemukan."));
+          return;
+        }
+        songAudio.src = window.biarkanBerlaluAudio;
+        resolve();
+      };
+      sourceScript.onerror = () => reject(new Error("Data audio lokal gagal dimuat."));
+      document.head.appendChild(sourceScript);
+    });
+
+    let isPaused = true;
+    let hasStarted = false;
     let runId = 0;
 
-    function sleep(ms, currentRunId) {
+    function alignToBeat(timeSeconds) {
+      const subdivisionIndex = Math.round((timeSeconds - beatOffset) / beatSubdivision);
+      return Math.max(0, beatOffset + subdivisionIndex * beatSubdivision);
+    }
+
+    function audioError() {
+      const messages = {
+        1: "Pemuatan audio dibatalkan.",
+        2: "File audio gagal dimuat.",
+        3: "File audio tidak dapat didekode.",
+        4: "Audio tidak dapat dibuka. Pastikan biarkan-berlalu.mp3 berada di folder yang sama dengan index.html dan browser mendukung MP3."
+      };
+      return new Error(messages[songAudio.error?.code] || "Audio tidak dapat diputar.");
+    }
+
+    async function waitForAudioMetadata() {
+      await audioSourceReady;
+      if (songAudio.error) return Promise.reject(audioError());
+      if (Number.isFinite(songAudio.duration) && songAudio.duration > 0) return Promise.resolve();
+
       return new Promise((resolve, reject) => {
-        const startTime = performance.now();
-        function tick(now) {
+        const cleanup = () => {
+          songAudio.removeEventListener("loadedmetadata", onLoaded);
+          songAudio.removeEventListener("error", onError);
+        };
+        const onLoaded = () => {
+          cleanup();
+          if (!Number.isFinite(songAudio.duration) || songAudio.duration <= 0) {
+            reject(new Error("Durasi audio tidak valid."));
+            return;
+          }
+          resolve();
+        };
+        const onError = () => {
+          cleanup();
+          reject(audioError());
+        };
+
+        songAudio.addEventListener("loadedmetadata", onLoaded);
+        songAudio.addEventListener("error", onError);
+        songAudio.load();
+      });
+    }
+
+    function waitForAudioTime(targetTime, currentRunId) {
+      return new Promise((resolve, reject) => {
+        function tick() {
           if (currentRunId !== runId) {
             reject(new Error("cancelled"));
+            return;
+          }
+          if (songAudio.ended) {
+            resolve();
             return;
           }
           if (isPaused) {
             requestAnimationFrame(tick);
             return;
           }
-          if (now - startTime >= ms) {
+          if (songAudio.currentTime >= targetTime) {
             resolve();
-          } else {
-            requestAnimationFrame(tick);
+            return;
           }
+          requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
       });
-    }
-
-    function spawnParticle() {
-      const el = document.createElement("span");
-      el.className = "particle";
-      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      el.style.left = Math.random() * 100 + "vw";
-      const duration = 6 + Math.random() * 5;
-      el.style.animationDuration = duration + "s";
-      particlesEl.appendChild(el);
-      setTimeout(() => el.remove(), duration * 1000);
-    }
-
-    setInterval(() => {
-      if (!isPaused) spawnParticle();
-    }, 900);
-
-    function showAutocomplete(step, targetEl) {
-      if (!step.suggestions || !step.suggestions.length) {
-        hideAutocomplete();
-        return;
-      }
-      const rect = targetEl.getBoundingClientRect();
-      autocompleteEl.innerHTML =
-        step.suggestions
-          .map((item, idx) => `<div class="autocomplete-item ${idx === 0 ? "selected" : ""}">${item}</div>`)
-          .join("") +
-        (step.hint ? `<div class="autocomplete-hint">${step.hint}</div>` : "");
-      autocompleteEl.style.left = Math.min(rect.left, window.innerWidth - 210) + "px";
-      autocompleteEl.style.top = Math.min(rect.bottom + 6, window.innerHeight - 140) + "px";
-      autocompleteEl.style.display = "block";
-    }
-
-    function hideAutocomplete() {
-      autocompleteEl.style.display = "none";
     }
 
     function renderTokens(container, tokens, charLimit) {
@@ -393,10 +504,26 @@
 
     async function runAnimation(currentRunId) {
       codeScroll.innerHTML = "";
-      hideAutocomplete();
 
       for (let i = 0; i < scriptSteps.length; i++) {
         const step = scriptSteps[i];
+        const timing = lyricSchedule.get(i);
+
+        if (step.lyricText) {
+          await waitForAudioTime(alignToBeat(timing.start), currentRunId);
+        } else {
+          const nextLyricIndex = scriptSteps.findIndex((candidate, index) => (
+            index > i && candidate.lyricText
+          ));
+          if (nextLyricIndex !== -1) {
+            const nextTiming = lyricSchedule.get(nextLyricIndex);
+            await waitForAudioTime(
+              alignToBeat(Math.max(0, nextTiming.start - beatDuration)),
+              currentRunId
+            );
+          }
+        }
+
         const lineEl = document.createElement("div");
         lineEl.className = "code-line active-line";
 
@@ -416,41 +543,121 @@
 
         lineEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
 
+        const lyricStart = step.text.indexOf(step.lyricText);
+        const lyricEnd = lyricStart + step.lyricText.length;
+        const prefixLength = lyricStart;
+        const suffixLength = step.text.length - lyricEnd;
+        const lineDuration = timing ? timing.end - timing.start : 0;
+        const wrapperDuration = Math.min(beatSubdivision, lineDuration * 0.03);
+        const lyricDuration = lineDuration - wrapperDuration * 2;
+
         for (let c = 1; c <= step.text.length; c++) {
+          let characterTime;
+          if (c <= prefixLength) {
+            characterTime = timing.start + wrapperDuration * c / prefixLength;
+          } else if (c <= lyricEnd) {
+            characterTime = timing.start + wrapperDuration
+              + lyricDuration * (c - prefixLength) / step.lyricText.length;
+          } else {
+            characterTime = timing.end - wrapperDuration
+              + wrapperDuration * (c - lyricEnd) / suffixLength;
+          }
+          await waitForAudioTime(alignToBeat(characterTime), currentRunId);
           renderTokens(contentEl, step.tokens, c);
           contentEl.appendChild(cursorSpan);
-          if (c === 3 && step.suggestions) {
-            showAutocomplete(step, cursorSpan);
-          }
-          await sleep(step.delay || 45, currentRunId);
         }
 
-        hideAutocomplete();
-        await sleep(step.pauseAfter || 400, currentRunId);
+        if (timing) {
+          await waitForAudioTime(alignToBeat(timing.end), currentRunId);
+        }
         cursorSpan.remove();
         lineEl.classList.remove("active-line");
       }
     }
 
-    function start() {
-      runId += 1;
-      isPaused = false;
-      runAnimation(runId).catch(() => {});
+    function startBeatPulse(currentRunId) {
+      let lastBeat = Math.floor((songAudio.currentTime - beatOffset) / beatDuration);
+
+      function pulse() {
+        if (currentRunId !== runId || songAudio.paused || songAudio.ended) return;
+
+        const beat = Math.floor((songAudio.currentTime - beatOffset) / beatDuration);
+        if (beat > lastBeat) {
+          lastBeat = beat;
+          const activeLine = codeScroll.querySelector(".active-line");
+          if (activeLine) {
+            activeLine.classList.remove("beat-hit");
+            void activeLine.offsetWidth;
+            activeLine.classList.add("beat-hit");
+          }
+        }
+        requestAnimationFrame(pulse);
+      }
+
+      requestAnimationFrame(pulse);
     }
 
-    document.addEventListener("mousemove", (e) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 8;
-      const ny = (e.clientY / window.innerHeight - 0.5) * -6;
-      sceneEl.style.transform = `rotateX(${4 + ny}deg) rotateY(${-5 + nx}deg)`;
+    function start() {
+      runId += 1;
+      isPaused = songAudio.paused;
+      hasStarted = true;
+      const currentRunId = runId;
+      runAnimation(currentRunId).catch((error) => {
+        if (currentRunId !== runId) return;
+        runId += 1;
+        isPaused = true;
+        playbackMessage.textContent = `Animasi gagal dijalankan: ${error.message}`;
+        console.error(error);
+      });
+      if (!isPaused) startBeatPulse(currentRunId);
+    }
+
+    async function playSong(restart = false) {
+      try {
+        await waitForAudioMetadata();
+        if (restart || !hasStarted || songAudio.ended) {
+          songAudio.currentTime = 0;
+          start();
+        }
+        playbackMessage.textContent = "";
+        await songAudio.play();
+      } catch (error) {
+        runId += 1;
+        isPaused = true;
+        toggleBtn.textContent = "Putar Lagu";
+        const message = error instanceof Error ? error.message : String(error);
+        playbackMessage.textContent = `Tidak dapat memutar audio: ${message}`;
+        console.error(error);
+      }
+    }
+
+    songAudio.addEventListener("play", () => {
+      isPaused = false;
+      toggleBtn.textContent = "Jeda";
+      startBeatPulse(runId);
+    });
+
+    songAudio.addEventListener("pause", () => {
+      isPaused = true;
+      toggleBtn.textContent = songAudio.ended ? "Putar Lagu" : "Lanjutkan";
+    });
+
+    songAudio.addEventListener("ended", () => {
+      isPaused = true;
+      toggleBtn.textContent = "Putar Lagu";
     });
 
     toggleBtn.addEventListener("click", () => {
-      isPaused = !isPaused;
+      if (songAudio.paused) {
+        void playSong();
+      } else {
+        songAudio.pause();
+      }
     });
 
-    restartBtn.addEventListener("click", start);
-
-    start();
+    restartBtn.addEventListener("click", () => {
+      void playSong(true);
+    });
   </script>
 </body>
 </html>
