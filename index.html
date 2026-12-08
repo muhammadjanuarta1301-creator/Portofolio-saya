@@ -249,9 +249,9 @@
       { text: "function lepasKenangan() {", tokens: [{ text: "function", cls: "kw" }, { text: " ", cls: "" }, { text: "lepasKenangan", cls: "fn" }, { text: "() {", cls: "" }], delay: 46, pauseAfter: 350 },
       { text: "  return 'Takkan aku kenang lagi';", tokens: [{ text: "  ", cls: "" }, { text: "return", cls: "kw" }, { text: " ", cls: "" }, { text: "'Takkan aku kenang lagi'", cls: "str" }, { text: ";", cls: "" }], suggestions: ["return", "relakan", "pergi"], delay: 48, pauseAfter: 500 },
       { text: "}", tokens: [{ text: "}", cls: "" }], delay: 50, pauseAfter: 350 },
-      { text: "relakan('Pergilah cintaku... Biarkan berlalu...');", tokens: [{ text: "relakan", cls: "fn" }, { text: "(", cls: "" }, { text: "'Pergilah cintaku... Biarkan berlalu...'", cls: "str" }, { text: ");", cls: "" }], suggestions: ["relakan", "selesai", "ikhlaskan"], hint: "▶ biarkan berlalu", delay: 48, pauseAfter: 550 }
+      { text: "// merelakan rasa sakit dan melangkah lebih tenang", tokens: [{ text: "// merelakan rasa sakit dan melangkah lebih tenang", cls: "cm" }], delay: 45, pauseAfter: 400 },
+      { text: "relakan('Biarkan berlalu...');", tokens: [{ text: "relakan", cls: "fn" }, { text: "(", cls: "" }, { text: "'Biarkan berlalu...'", cls: "str" }, { text: ");", cls: "" }], suggestions: ["relakan", "selesai", "ikhlaskan"], hint: "▶ biarkan berlalu", delay: 48, pauseAfter: 550 }
     ];
-
     const codeScroll = document.getElementById("codeScroll");
     const autocompleteEl = document.getElementById("autocomplete");
     const particlesEl = document.getElementById("particles");
